@@ -1,0 +1,43 @@
+name: Playwright Python BDD Test Suite
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Behave BDD Tests
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Install Playwright Browsers & OS Dependencies
+      run: |
+        python -m playwright install --with-deps chromium
+
+    - name: Run Behave Features
+      run: |
+        behave --format progress3
+
+    - name: Upload Test Artifacts on Failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: failure-traces-and-screenshots
+        path: reports/
+        retention-days: 14

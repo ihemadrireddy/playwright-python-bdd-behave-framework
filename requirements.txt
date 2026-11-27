@@ -1,0 +1,4 @@
+behave>=1.2.6
+playwright>=1.49.1
+allure-behave>=2.13.5
+python-dotenv>=1.0.1

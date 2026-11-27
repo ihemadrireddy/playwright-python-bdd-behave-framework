@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Behave & Reporting
+reports/
+allure-results/
+allure-report/
+.behave/
+
+# Playwright
+.playwright/
+
+# Environment Variables
+.env
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
